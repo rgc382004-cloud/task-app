@@ -38,6 +38,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/components/hooks/use-toast";
 import Image from "next/image";
 import { useDropzone } from "react-dropzone";
+import SubtaskList from "@/components/SubtaskList";
 
 function TaskForm() {
   const params = useSearchParams();
@@ -262,6 +263,7 @@ function TaskForm() {
             {task.image_url ? renderImageDisplay() : renderImageUpload()}
           </div>
         </div>
+        <SubtaskList taskId={taskId} />
         <div className="flex space-x-2 w-full pt-4">
           <Link href="/dashboard" className="flex-1">
             <Button type="button" variant="outline" className="w-full">
